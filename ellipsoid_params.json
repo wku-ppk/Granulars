@@ -1,0 +1,53 @@
+[
+  {
+    "name": "E1",
+    "mode": "ef",
+    "ef": [0.8, 0.8],
+    "Lmax": 10,
+
+    "subdiv": 1,
+    "max_faces": 100,
+    "out": "ell_E1.stl",
+    "ascii": false,
+    "show": true,
+
+    "burn": {
+      "method": "mc",
+      "exact_dist": true,
+      "include_origin": true,
+
+      "cand_per_iter": 12000,
+      "refill_oversample": 50000,
+
+      "mix": { "global": 0.15, "void": 0.55, "shell": 0.30 },
+      "shell_last": 16,
+      "shell_thick": 0.8,
+
+      "surface": { "after": 1, "band": 0.05, "weight": 0.65 },
+
+      "rmin": 0.20,
+      "rmax": null,
+
+      "overlap": 0.10,
+      "center_exclude": 0.720,
+
+      "safety": 0.999,
+      "max_balls": 10,
+      "seed": 1
+    },
+
+    "balls_out": "ell_E1_balls.csv",
+
+    "view": {
+      "mesh_alpha": 0,
+
+      "show_edges": true,
+      "edge_rgba": [0, 0, 0, 220],
+      "edge_stride": 1,
+
+      "ball_rgba": [30, 120, 255, 255],
+      "ball_subdiv": 3,
+      "show_ball_max": 300
+    }
+  }
+]
