@@ -2,50 +2,54 @@
   {
     "name": "E1",
     "mode": "ef",
-    "ef": [0.8, 0.8],
+    "ef": [0.7, 0.8],
     "Lmax": 10,
 
     "subdiv": 1,
     "max_faces": 100,
-    "out": "ell_E1.stl",
+
+    "out": "ell_E1_irregular.stl",
     "ascii": false,
     "show": true,
 
-    "burn": {
-      "method": "mc",
-      "exact_dist": true,
-      "include_origin": true,
-
-      "cand_per_iter": 12000,
-      "refill_oversample": 50000,
-
-      "mix": { "global": 0.15, "void": 0.55, "shell": 0.30 },
-      "shell_last": 16,
-      "shell_thick": 0.8,
-
-      "surface": { "after": 1, "band": 0.05, "weight": 0.65 },
-
-      "rmin": 0.20,
-      "rmax": null,
-
-      "overlap": 0.10,
-      "center_exclude": 0.720,
-
-      "safety": 0.999,
-      "max_balls": 10,
-      "seed": 1
+    "irregular": {
+      "amp": 0.3,
+      "seed": 1000
     },
 
-    "balls_out": "ell_E1_balls.csv",
+    "burn": {
+      "seed": 1,
+      "max_balls": 20,
+      "cand_per_iter": 30000,
+
+      "rmin": 0.5,
+      "rmax": null,
+      "safety": 0.9999,
+
+      "overlap": 0.4,
+      "wall_gap": 0.01,
+
+      "_comment": "bias: uniform | center | surface",
+      "bias": "uniform",
+
+"psd": {
+  "dist": "fixed",
+  "values": [4.5, 3.5, 2.8, 2.2, 1.8, 1.5, 1.2, 1.0, 0.8, 0.6],
+  "clip_min": 0.2,
+  "clip_max": 8.0
+}
+    },
+
+    "balls_out": "E1_balls.csv",
 
     "view": {
       "mesh_alpha": 0,
-
       "show_edges": true,
       "edge_rgba": [0, 0, 0, 220],
       "edge_stride": 1,
 
-      "ball_rgba": [30, 120, 255, 255],
+      "_comment": "make balls semi-transparent so you can see inside",
+      "ball_rgba": [30, 120, 255, 100],
       "ball_subdiv": 3,
       "show_ball_max": 300
     }
