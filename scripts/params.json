@@ -1,0 +1,22 @@
+{
+  "geometry": {
+    "L": 1.0,
+    "I_over_L": 0.70,
+    "S_over_I": 0.80,
+    "subdivisions": 1,
+    "randomness": 0.5,
+    "bias": 1.5,
+    "seed": 1234,
+    "stl_out": "outputs/ellipsoid_irregular.stl"
+  },
+  "clump": {
+    "N": 100,
+    "rMin": 0.0,
+    "div": 100,
+    "overlap": 0.5,
+    "visualise": false,
+    "rMax_ratio": 1.0,
+    "output": "outputs/clump_output.txt",
+    "outputVTK": "outputs/clump_output.vtk"
+  }
+}
